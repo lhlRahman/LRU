@@ -1,0 +1,13 @@
+$ make tsan
+c++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -pthread -g -fno-omit-frame-pointer -O1 -fsanitize=thread -fsanitize=undefined -fno-sanitize-recover=undefined \
+		tests/test_main.cpp -o build/lru_tests_tsan
+./build/lru_tests_tsan
+== single-threaded ==
+== concurrent: value integrity + capacity bound ==
+  [MutexLru] torn=0 over_capacity=0 final_size=1024 cap=1024
+  [ShardedLru] torn=0 over_capacity=0 final_size=256 cap=1024
+== concurrent: eviction order under load ==
+  [MutexLru] hot_misses_during=0 hot_missing_after=0
+  [ShardedLru] hot_misses_during=0 hot_missing_after=0
+
+47 checks, 0 failures

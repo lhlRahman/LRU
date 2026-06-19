@@ -1,0 +1,9 @@
+build/
+*.o
+*.dSYM/
+crash-*
+leak-*
+oom-*
+timeout-*
+.DS_Store
+.vscode/
